@@ -14,7 +14,7 @@ If you already have your own HTTP client, use `ip-geolocation-api-typescript-typ
 - [Quick Start](#quick-start)
 - [At a Glance](#at-a-glance)
 - [Get Your API Key](#get-your-api-key)
-- [What You Can Get from One API Call](#what-you-can-get-from-one-api-call)
+- [What You Can Get From One API Call](#what-you-can-get-from-one-api-call)
 - [Security and Risk Signals](#security-and-risk-signals)
 - [Supported Endpoints](#supported-endpoints)
 - [Authentication Modes](#authentication-modes)
@@ -107,7 +107,7 @@ To use most SDK features, create or access your IPGeolocation.io account and cop
 
 For server-side code, keep the API key in an environment variable or secret manager. For browser-based single lookups on paid plans, use request-origin auth instead of exposing an API key in frontend code.
 
-## What You Can Get from One API Call
+## What You Can Get From One API Call
 
 | Data Set | How To Request It | Common Use Cases |
 |----------|-------------------|------------------|
@@ -551,11 +551,11 @@ Set either `apiKey` or `requestOrigin` when creating the client.
 
 Bulk lookup always requires `apiKey`, even if `requestOrigin` is set.
 
-### `UnauthorizedError` on Domain Lookup, Optional Modules, or Non-English `lang`
+### `UnauthorizedError` on domain lookup, optional modules, or non-English `lang`
 
 Those features require a paid plan. Free plans only support the base single-lookup response.
 
-### XML Output Does Not Work with Typed Methods
+### XML output does not work with typed methods
 
 Use `lookupIpGeolocationRaw(...)` or `bulkLookupIpGeolocationRaw(...)` with `output: "xml"`.
 
@@ -570,37 +570,37 @@ Increase `connectTimeoutMs` or `readTimeoutMs` if your environment needs longer 
 ## Frequently Asked Questions
 
 <details>
-<summary><strong>Can I Use This SDK in the Browser?</strong></summary>
+<summary><strong>Can I use this SDK in the browser?</strong></summary>
 Yes, if your runtime provides `fetch`. Do not expose `apiKey` in frontend code. For browser single lookups on paid plans, use `requestOrigin`.
 </details>
 
 <details>
-<summary><strong>Does the SDK Retry Failed Requests?</strong></summary>
+<summary><strong>Does the SDK retry failed requests?</strong></summary>
 No. Timeouts, rate limits, and server errors are raised directly. Add your own retry policy outside the SDK if you need one.
 </details>
 
 <details>
-<summary><strong>Can I Pass Custom Headers?</strong></summary>
+<summary><strong>Can I pass custom headers?</strong></summary>
 Yes. Use `headers` with a plain object, `Headers`, `Map`, or an iterable of `[name, value]` pairs.
 </details>
 
 <details>
-<summary><strong>Does <code>userAgent</code> Do the Same Thing as <code>headers["User-Agent"]</code>?</strong></summary>
+<summary><strong>Does <code>userAgent</code> do the same thing as <code>headers["User-Agent"]</code>?</strong></summary>
 Almost. Both affect the outbound `User-Agent` header, but `userAgent` takes precedence when both are set.
 </details>
 
 <details>
-<summary><strong>Can I Use Request Origin Auth with Bulk Lookup?</strong></summary>
+<summary><strong>Can I use request origin auth with bulk lookup?</strong></summary>
 No. Bulk lookup always requires `apiKey`.
 </details>
 
 <details>
-<summary><strong>Do Typed Methods Support XML?</strong></summary>
+<summary><strong>Do typed methods support XML?</strong></summary>
 No. Typed methods require JSON. Use raw methods if you need XML.
 </details>
 
 <details>
-<summary><strong>When Should I Use the Types-Only Package Instead?</strong></summary>
+<summary><strong>When should I use the types-only package instead?</strong></summary>
 Use `ip-geolocation-api-typescript-types` if you already have your own HTTP client and only need the public request, response, and metadata types.
 </details>
 
